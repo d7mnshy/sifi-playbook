@@ -862,7 +862,8 @@ https://youtu.be/zhN4q9KNYqU?si=CUk3FtJr63LyzHX6`},
         "صور هوية جميع أعضاء مجلس الإدارة"
       ]},
       {icon:"book", title:"مرجع موحّد لمتطلبات فتح الحسابات البنكية", desc:"وثيقة واحدة تجمع متطلبات فتح الحساب لجميع أنواع الجهات — مرجعك السريع عند أي استفسار.", files:[
-        {label:"المرجع الموحّد للمتطلبات", meta:"Excel", url:"https://sifisaudi-my.sharepoint.com/:x:/g/personal/o_behabashy_sifi_sa/IQA6ca6JUQBBSJdEKLwlwE-cATD_ZmSjfFk8v4pkoWK4Ews?e=fgXUu7"}
+        {label:"المرجع الموحّد للمتطلبات", meta:"Excel", url:"https://sifisaudi-my.sharepoint.com/:x:/g/personal/o_behabashy_sifi_sa/IQA6ca6JUQBBSJdEKLwlwE-cATD_ZmSjfFk8v4pkoWK4Ews?e=fgXUu7"},
+        {label:"متطلبات KYB", meta:"PDF", url:"https://workdrive.zoho.sa/file/atbc44d0ae78ca8cf46e69bc028bcd1bc3b9d"}
       ]}
     ]
   },
@@ -880,11 +881,18 @@ https://youtu.be/zhN4q9KNYqU?si=CUk3FtJr63LyzHX6`},
         {label:"السجل التجاري — CR 2026", meta:"PDF", url:"https://sifisaudi-my.sharepoint.com/:b:/g/personal/o_behabashy_sifi_sa/IQCmWuAwJWc0Rq2JP46Q2XW6Af-o-Fv5mwwu3yXUXZn1FEs?e=AIheAO"},
         {label:"CR Certificate — English", meta:"PDF", url:"https://sifisaudi-my.sharepoint.com/:b:/g/personal/o_behabashy_sifi_sa/IQDHIczBHhUPRb7JL4fs6dX5AV4yT1x60KEva6dKvsPDncU?e=ETTkZa"}
       ]},
+      {icon:"building", title:"العنوان الوطني وشهادة الضريبة", desc:"إثبات العنوان الوطني وشهادة التسجيل في ضريبة القيمة المضافة (VAT) لشركة SiFi.", files:[
+        {label:"العنوان الوطني 2026", meta:"PDF", url:"https://workdrive.zoho.sa/file/atbc4e25034099f51495ba10aa4ac352189b0"},
+        {label:"شهادة الضريبة (VAT)", meta:"PDF", url:"https://workdrive.zoho.sa/file/atbc4b7e219da0cb04947be1fcb5dec86936c"}
+      ]},
       {icon:"file", title:"الشروط والأحكام", desc:"رابط الشروط والأحكام من موقع ساي فاي الرسمي.", files:[
         {icon:"external", label:"الشروط والأحكام", meta:"رابط ويب", openOnly:true, url:"https://www.sifi.app/ar/terms-and-conditions"}
       ]},
       {icon:"file", title:"نموذج فتح الحساب الموحّد", desc:"نسخة للنموذج الرسمي المعتمد لفتح الحساب المراد توقيعه من العملاء.", files:[
-        {label:"نموذج فتح الحساب", meta:"PDF", url:"https://sifisaudi-my.sharepoint.com/:b:/g/personal/o_behabashy_sifi_sa/IQCEN_H3sqsKRqRapWicf2eUAdqJCO-TKtmjoFV9-Ww6ntU?e=VYpSvJ"}
+        {label:"نموذج فتح الحساب", meta:"PDF", url:"https://workdrive.zoho.sa/file/atbc4740fca83852f4a6588e3b2d5c8cefeab"}
+      ]},
+      {icon:"file", title:"نموذج خطاب التفويض", desc:"نموذج خطاب تفويض مصدّق من الغرفة التجارية، يفوّض فيه العميل الشخص المخوّل بفتح وإدارة الحساب لدى SiFi.", files:[
+        {label:"نموذج خطاب تفويض", meta:"PDF", url:"https://workdrive.zoho.sa/file/atbc420458f3073da4caab1cc7b032c189d72"}
       ]},
       {icon:"lock", title:"NDA", desc:"أحدث نسخة معتمدة من اتفاقية عدم الإفصاح (NDA) الجاهزة للتوقيع.", files:[
         {label:"SiFi — NDA Template", meta:"Word", url:"https://sifisaudi-my.sharepoint.com/:w:/g/personal/o_behabashy_sifi_sa/IQAtwjlR8qt1QLMCy3sEUVO8ARhm_HEIR5OAc-NtnCq-3I8?e=IdhFuq"}
@@ -947,6 +955,10 @@ function downloadUrl(f){
   if(f.url){
     const u = f.url;
     if(/drive\.google\.com/i.test(u)) return `https://drive.google.com/uc?export=download&id=${driveId(u)}`;
+    // روابط Zoho WorkDrive: https://workdrive.zoho.<tld>/file/<id>
+    // نحوّلها إلى /api/v1/download/<id> — يُنزّل الملف مباشرة للمستخدم المسجّل دخوله.
+    const zw = u.match(/^(https?:\/\/workdrive\.zoho\.[a-z.]+)\/file\/([A-Za-z0-9]+)/i);
+    if(zw) return `${zw[1]}/api/v1/download/${zw[2]}`;
     if(isSharePoint(u)){
       // حالة رابط مشغّل الستريم: .../_layouts/15/stream.aspx?id=<المسار>
       // نحوّله إلى download.aspx?SourceUrl=<المسار> ليُنزّل الملف مباشرة.
